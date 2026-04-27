@@ -119,7 +119,9 @@ if [[ "$MODE" == "new" ]]; then
 
   echo ""
   echo "🔧 Generating SSH key..."
-  ssh-keygen -t ed25519 -C "$EMAIL" -f "$NEW_KEY_PATH" -N ""
+  read -s -p "Enter passphrase (leave empty for none): " KEY_PASSPHRASE
+  echo ""
+  ssh-keygen -t ed25519 -C "$EMAIL" -f "$NEW_KEY_PATH" -N "$KEY_PASSPHRASE"
   chmod 600 "$NEW_KEY_PATH"  # B5 fix
 
   eval "$(ssh-agent -s)" || true
@@ -270,7 +272,9 @@ elif [[ "$MODE" == "update" ]]; then
 
   echo ""
   echo "🔧 Generating new SSH key..."
-  ssh-keygen -t ed25519 -C "$EMAIL" -f "$NEW_KEY_PATH" -N ""
+  read -s -p "Enter passphrase (leave empty for none): " KEY_PASSPHRASE
+  echo ""
+  ssh-keygen -t ed25519 -C "$EMAIL" -f "$NEW_KEY_PATH" -N "$KEY_PASSPHRASE"
   chmod 600 "$NEW_KEY_PATH"  # B5 fix
 
   eval "$(ssh-agent -s)" || true
